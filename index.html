@@ -284,7 +284,7 @@
   .ws-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
   .ws-row{
     display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:start;
-    padding:6px 7px;border:1px solid var(--line);border-radius:10px;background:#FFFEFB;
+    padding:5px 7px;border:1px solid var(--line);border-radius:10px;background:#FFFEFB;
   }
   .ws-row.wknd{background:var(--card-2)}
   .ws-row.today{border-color:var(--peacock);background:var(--peacock-soft);box-shadow:0 0 0 2px rgba(45,106,91,.07)}
@@ -318,10 +318,10 @@
   .ws-inp:focus{outline:none;box-shadow:0 0 0 2px rgba(45,106,91,.1)}
   .ws-stk{display:flex;gap:1px;align-self:center}
   .ws-stk button{
-    width:17px;height:18px;border-radius:5px;font-size:10.5px;line-height:1;
-    display:grid;place-items:center;opacity:.32;filter:grayscale(.35);transition:all .12s;
+    width:19px;height:20px;border-radius:5px;font-size:12px;line-height:1;
+    display:grid;place-items:center;opacity:.45;transition:all .12s;
   }
-  .ws-stk button:hover{opacity:.9;background:var(--card-2)}
+  .ws-stk button:hover{opacity:1;background:var(--card-2)}
   .ws-stk button.on{opacity:1;filter:none;background:var(--mustard-soft);box-shadow:0 0 0 1px var(--mustard) inset}
 
   /* ---------- 보드 공통 소제목 · 메모 ---------- */
@@ -332,9 +332,9 @@
   .wlb b{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
   .rtx{opacity:0;font-size:9.5px;color:#C0B5A2;padding:0 1px;flex:0 0 auto}
   .wk-name:hover .rtx,.wk-name:focus-within .rtx{opacity:1}
-  .dd-list{max-height:298px}
-  .dd .b span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .dd .b span .tag{font-size:9.5px;padding:0 5px;line-height:1.5}
+  .dd-list{max-height:298px;padding-right:5px}
+  .dd .b span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dd .b span .tag{font-size:9.5px;padding:0 5px;line-height:1.5;margin-right:5px;display:inline-block;vertical-align:1px}
   .dd-tagrow{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
   .dd-tagrow .chip{font-size:10.5px;padding:3px 8px;border-radius:7px}
   .memo{display:flex;align-items:center;gap:7px;margin-top:12px}
@@ -428,11 +428,12 @@
 
   /* ---------- 그래프 ---------- */
   .chartbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:2px}
+  .chartbox>div:first-child{min-width:0}
   .chart-side{display:flex;flex-direction:column;gap:9px;min-width:0}
   .chartlegend{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
   .chartlegend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--peacock);margin-right:4px;vertical-align:-1px}
   .chartlegend i.line{width:12px;height:0;border-radius:0;border-top:2px solid var(--terra);background:none;vertical-align:2px}
-  .chart{width:100%;height:auto;display:block;overflow:visible}
+  .chart{width:100%;max-width:540px;height:auto;display:block;overflow:visible}
   .chart text{font-family:var(--sans);fill:var(--muted);font-size:9px}
   .chart .bar{fill:rgba(45,106,91,.22);transition:fill .16s}
   .chart .bar.hi{fill:var(--peacock)}
