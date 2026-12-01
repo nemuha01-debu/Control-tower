@@ -1379,7 +1379,7 @@
     var spent = Math.round(T.total - T.remain);
     if (spent > T.flushed) { addFocus(spent - T.flushed); T.flushed = spent; }
     renderTimer(); renderStats(); renderChart();
-    if (!quiet) toast("집중 " + Math.round(T.flushed / 60) + "분 기록했어요");
+    if (!quiet) toast(T.flushed < 55 ? "집중 " + Math.round(T.flushed) + "초 기록했어요" : "집중 " + Math.round(T.flushed / 60) + "분 기록했어요");
   }
   function finishTimer() {
     T.running = false;
