@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>responsive preview</title>
+<style>
+  html,body{margin:0;background:#8d8880;font-family:system-ui,sans-serif}
+  .row{display:flex;gap:14px;padding:12px;align-items:flex-start}
+  .box{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .cap{color:#fff;font-size:11px;padding:4px 2px;letter-spacing:.08em}
+  iframe{display:block;border:0;background:#fff}
+</style></head>
+<body>
+<div class="row">
+  <div><div class="cap">PHONE · 390</div><div class="box"><iframe id="ph" src="index.html?view=phone" width="390" height="844"></iframe></div></div>
+  <div><div class="cap">TABLET · 768</div><div class="box"><iframe id="tb" src="index.html?view=tablet" width="768" height="844"></iframe></div></div>
+</div>
+<script>
+  // scroll helper for verification screenshots
+  window.goto = function (id, name, y) {
+    var f = document.getElementById(id);
+    f.contentWindow.scrollTo(0, y || 0);
+    return name + ' scrolled ' + (y || 0);
+  };
+  window.measure = function () {
+    var out = {};
+    ['ph','tb'].forEach(function (id) {
+      var w = document.getElementById(id).contentWindow;
+      out[id] = { sw: w.document.documentElement.scrollWidth, cw: w.document.documentElement.clientWidth, sh: w.document.documentElement.scrollHeight };
+    });
+    return out;
+  };
+</script>
+</body></html>
