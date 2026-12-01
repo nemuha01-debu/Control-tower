@@ -604,12 +604,21 @@
     .stamp-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
     .stamp.rt-stamp .lb{font-size:9px}
     .wk-top .pct .n{font-size:23px}
+    .wk{grid-template-columns:minmax(88px,1.15fr) repeat(7,minmax(24px,1fr));gap:3px;min-width:0}
+    .wk-bars{grid-template-columns:minmax(88px,1.15fr) repeat(7,minmax(24px,1fr));gap:3px;min-width:0}
+    .wk-cell{height:27px;border-radius:6px}
+    .wk-name{font-size:10px;padding-right:4px}
+    .wk-h{font-size:9px}
+    .wk-h b{font-size:11.5px}
+    .wk-num{font-size:9px}
+    .stamp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .dd-form{grid-template-columns:1fr}
     .dd-form input[type="date"]{flex:1}
     .cal-d{font-size:11.5px}
   }
   @media (max-width:420px){
     .stamps{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stamp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .cards,.stats{grid-template-columns:1fr}
     .stat .d{font-size:10.5px}
   }
@@ -1036,14 +1045,14 @@
   var TAGS = ["다꾸", "마테", "육아", "기록", "운동", "영어", "독서", "부업", "정리", "회의"];
 
   var ROUTINES = [
-    { id: "ebs", em: "📺", n: "EBS AI이솦 1강", m: "15분" },
-    { id: "pin", em: "🎨", n: "핀터 감각 5분 + 그리기 10분", m: "15분" },
-    { id: "word", em: "🔤", n: "아날로그 영어 단어", m: "15분" },
-    { id: "move", em: "🧘", n: "누워서 5분 운동 / 신나는 체조", m: "5분" },
-    { id: "lymph", em: "🌿", n: "아침 림프순환 스트레칭", m: "5분" },
-    { id: "dakku", em: "🎀", n: "다꾸 · 마테 기록", m: "10분" },
-    { id: "read", em: "📖", n: "어휘·글쓰기 책 읽기", m: "15분" },
-    { id: "biz", em: "🛍️", n: "디지털 파일/부업 1스텝", m: "15분" }
+    { id: "ebs", em: "📺", n: "EBS AI이솦 1강", s: "EBS 1강", m: "15분" },
+    { id: "pin", em: "🎨", n: "핀터 감각 5분 + 그리기 10분", s: "핀터+그리기", m: "15분" },
+    { id: "word", em: "🔤", n: "아날로그 영어 단어", s: "영어 단어", m: "15분" },
+    { id: "move", em: "🧘", n: "누워서 5분 운동 / 신나는 체조", s: "운동·체조", m: "5분" },
+    { id: "lymph", em: "🌿", n: "아침 림프순환 스트레칭", s: "림프 스트레칭", m: "5분" },
+    { id: "dakku", em: "🎀", n: "다꾸 · 마테 기록", s: "다꾸·마테", m: "10분" },
+    { id: "read", em: "📖", n: "어휘·글쓰기 책 읽기", s: "책 읽기", m: "15분" },
+    { id: "biz", em: "🛍️", n: "디지털 파일/부업 1스텝", s: "부업 1스텝", m: "15분" }
   ];
 
   var WEEK_ACTS = [
@@ -1717,7 +1726,7 @@
     var m = ($("rtMin").value || "").trim() || "15분";
     if (!/분$/.test(m)) m += "분";
     state.customRoutines = state.customRoutines || [];
-    state.customRoutines.push({ id: "c" + Date.now().toString(36), em: "⭐", n: n, m: m });
+    state.customRoutines.push({ id: "c" + Date.now().toString(36), em: "⭐", n: n, s: n.length > 7 ? n.slice(0, 7) : n, m: m });
     $("rtInput").value = ""; $("rtMin").value = "";
     save(); renderRoutine(); renderBoard(); renderWeekly(); renderStats(); renderChart();
     toast("루틴을 추가했어요");
@@ -1817,7 +1826,7 @@
       return '<div class="wk-h' + (isT ? " today" : "") + '">' + DOW[d.getDay()] + '<b>' + d.getDate() + '</b></div>';
     }).join("");
     var rows = items.map(function (it) {
-      return '<div class="wk-name">' + it.em + '<span>' + esc(it.n) + '</span></div>' + days.map(function (d) {
+      return '<div class="wk-name" title="' + esc(it.n) + '">' + it.em + '<span>' + esc(it.s || it.n) + '</span></div>' + days.map(function (d) {
         var k = ymd(d), on = routineHas(k, it.id);
         var fut = d.getTime() > today.getTime();
         var cls = "wk-cell" + (on ? " on" : "") + (fut ? " future" : "") + (k === ymd() ? " now" : "");
