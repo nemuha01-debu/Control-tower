@@ -274,10 +274,17 @@
 
   /* ---------- 다꾸 · 기록 보드 ---------- */
   .tape{
-    height:54px;margin:-16px -16px 12px;border-radius:15px 15px 0 0;
+    position:relative;height:56px;margin:-16px -16px 21px;border-radius:15px 15px 0 0;
     background:url("assets/washi-strip.webp") 50% 76%/cover no-repeat;
     border-bottom:1px dashed rgba(160,138,104,.35);position:relative;
   }
+  .tape-label{
+    position:absolute;left:13px;bottom:-12px;display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:9px;padding:4px 10px;
+    font-family:var(--serif);font-size:12.5px;font-weight:600;color:#3A3229;letter-spacing:.01em;
+    box-shadow:0 3px 8px -6px rgba(74,62,44,.7);z-index:2;
+  }
+  .tape-label i{font-style:normal;font-size:13px;line-height:1}
   .board-top{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
   .board-top .bd{font-family:var(--serif);font-size:14.5px;color:#332C23}
   .board-top .bd b{font-size:17px}
@@ -331,14 +338,14 @@
   .memo input:focus{outline:none;border-bottom-color:var(--peacock)}
   .ms-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:2px}
   .ms{display:flex;flex-direction:column;align-items:center;gap:3px}
-  .ms .wk{font-size:9.5px;color:var(--muted)}
+  .ms .msw{font-size:9.5px;color:var(--muted)}
   .ms .cc{
     width:100%;aspect-ratio:1/1;max-height:38px;border-radius:9px;display:grid;place-items:center;
     font-size:14px;background:var(--paper-2);color:#B3A894;border:1px solid transparent;
   }
   .ms .cc.none{font-size:11px;background:#FFFEFB;border:1px dashed var(--line)}
   .ms.now .cc{border-color:var(--peacock);box-shadow:0 0 0 2px rgba(45,106,91,.12)}
-  .ms.now .wk{color:var(--peacock-deep);font-weight:700}
+  .ms.now .msw{color:var(--peacock-deep);font-weight:700}
   .board-foot{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:var(--muted)}
   .board-foot .pf{font-weight:600;color:var(--peacock-deep)}
 
@@ -727,7 +734,7 @@
 
     <!-- ================= 다꾸 · 기록 보드 ================= -->
     <section class="card col-7" id="board">
-      <div class="tape" aria-hidden="true"></div>
+      <div class="tape"><h2 class="tape-label"><i>🎀</i> 다꾸 · 기록 보드</h2></div>
       <div class="board-top">
         <span class="bd" id="boardDate">12월 1일 화요일</span>
         <span class="st" id="boardState">자동 저장</span>
@@ -1581,7 +1588,7 @@
       var dd = addDays(todayDate(), -i), k = ymd(dd), r = state.mood[k] || {};
       var has = typeof r.mood === "number" && !!MOODS[r.mood];
       strip.push('<div class="ms' + (i === 0 ? " now" : "") + '" title="' + (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일' + (has ? " · " + MOODS[r.mood].n : "") + '">' +
-        '<span class="wk">' + DOW[dd.getDay()] + '</span>' +
+        '<span class="msw">' + DOW[dd.getDay()] + '</span>' +
         '<span class="cc' + (has ? "" : " none") + '" style="' + (has ? "background:" + MOODS[r.mood].c : "") + '">' + (has ? MOODS[r.mood].k : "·") + '</span></div>');
     }
     $("msStrip").innerHTML = strip.join("");
