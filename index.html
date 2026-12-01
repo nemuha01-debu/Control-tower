@@ -1511,7 +1511,7 @@
 
   document.addEventListener("click", function (e) {
     if (!schEditing) return;
-    if (e.target.closest("#wsList")) return;
+    if (!e.target.isConnected || e.target.closest("#week")) return;
     schEditing = ""; renderSchedule();
   });
 
