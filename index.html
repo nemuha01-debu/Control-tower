@@ -524,6 +524,12 @@
     .chart-sum{grid-template-columns:repeat(4,minmax(0,1fr))}
     .roles{grid-template-columns:1fr 1fr}
   }
+  @media (min-width:768px) and (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .col-3,.col-4,.col-5,.col-6,.col-7,.col-8,.col-9,.col-12{grid-column:span 1}
+    .chart-sum{grid-template-columns:1fr 1fr}
+    .ws-stk{grid-column:1/-1;justify-content:flex-end}
+  }
   @media (max-width:767px){
     .wrap{padding:0 14px 48px}
     .topbar-in{padding:10px 14px;gap:8px}
